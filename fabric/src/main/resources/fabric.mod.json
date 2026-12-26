@@ -3,13 +3,14 @@
 	"id": "more_relics",
 	"version": "${version}",
 	"name": "More Relics",
-	"description": "This is a Relics (RPG-Series) Add-On, adding relics for the More RPG Classes and powerful relics!",
+	"description": "Relics (RPG Series) Add-On, adding new and powerful relics!",
 	"authors": [
 		"Fichte"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://modrinth.com/mod/more-relics-rpg",
+		"sources": "https://github.com/ProfessorFichte/More-Relics",
+		"issues": "https://github.com/ProfessorFichte/More-Relics/issues"
 	},
 	"license": "ARR",
 	"icon": "assets/more_relics/icon.png",
@@ -36,5 +37,14 @@
 		"spell_engine": ">=${spell_engine_version}",
 		"mrpg_lib": ">=${more_rpg_library_version}",
 		"relics_rpgs": ">=${relics_version}"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"modmenu.discord": "https://discord.gg/AShKd5XrTu",
+				"modmenu.kofi": "https://ko-fi.com/fichteee",
+				"modmenu.modrinth": "https://modrinth.com/mod/more-relics-rpg"
+			}
+		}
 	}
 }

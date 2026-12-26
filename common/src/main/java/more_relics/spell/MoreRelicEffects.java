@@ -339,7 +339,7 @@ public class MoreRelicEffects {
 
 
     public static void register(ConfigFile.Effects config) {
-        ActionImpairing.configure(GREATER_RAGE_POWER.effect, EntityActionsAllowed.SILENCE);
+        ActionImpairing.configure(MEDIUM_RAGE_POWER.effect, EntityActionsAllowed.SILENCE);
         ActionImpairing.configure(SUPERIOR_ZHONYAS_HOURGLASS.effect, MoreRelicsActionImpairing.ZHONYAS);
         ActionImpairing.configure(SUPERIOR_GUARDIAN_ANGEL.effect, MoreRelicsActionImpairing.REVIVING);
         KnockbackImmunity.configure(SUPERIOR_ZHONYAS_HOURGLASS.effect, true);

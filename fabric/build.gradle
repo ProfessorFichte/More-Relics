@@ -104,14 +104,12 @@ def changelog_last_section() {
     if (!changelogFile.exists()) {
         return "No changelog available"
     }
-
     def content = changelogFile.text
-    def sections = content.split(/(?m)(?=^# )/)
-
-    // Return the first section (most recent) after the split
-    // Remove the first empty element if it exists
-    def recentSection = sections.find { it.trim().startsWith('#') }
-    return recentSection ?: "No changelog available"
+    def releases = content.split(/(?m)(?=^## \[)/).findAll { it.startsWith('## [') && !it.startsWith('## [Unreleased]') }
+    if (releases) {
+        return releases.first().replaceAll(/(?m)^\[[^\]]+\]: .*$/, '').trim()
+    }
+    return "No changelog available"
 }
 
 // Publishing configuration
@@ -125,7 +123,7 @@ tasks.register("publishMod") {
 
 publishMods {
     file = remapJar.archiveFile
-    changelog = providers.provider { changelog_last_section() }
+    changelog = providers.environmentVariable("MOD_CHANGELOG").orElse(providers.provider { changelog_last_section() })
     type = releaseTypeName == "release" ? me.modmuss50.mpp.ReleaseType.STABLE
             : releaseTypeName == "alpha" ? me.modmuss50.mpp.ReleaseType.ALPHA
             : me.modmuss50.mpp.ReleaseType.BETA
@@ -140,7 +138,7 @@ publishMods {
         client = true
         server = true
         changelogType = "markdown"
-        requires("spell-engine", "spell-power")
+        requires("fabric-api", "more-rpg-library", "relics-rpg", "spell-engine", "spell-power")
     }
 
     modrinth {
@@ -148,6 +146,9 @@ publishMods {
         projectId = providers.environmentVariable("MODRINTH_PROJECT_ID").orElse(providers.environmentVariable("MODRINTH_PROJECT_RAW_ID"))
         accessToken = providers.environmentVariable("MODRINTH_API_KEY")
         minecraftVersions.add(project.minecraft_version)
+        requires { slug = "fabric-api" }
+        requires { slug = "more-rpg-library" }
+        requires { slug = "relics-rpg" }
         requires { slug = "spell-engine" }
         requires { slug = "spell-power" }
     }

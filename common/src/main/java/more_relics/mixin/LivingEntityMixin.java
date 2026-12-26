@@ -22,9 +22,8 @@ public class LivingEntityMixin {
 
     private void zhonyas_damage(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         LivingEntity entity = (LivingEntity) (Object) this;
-        Entity attacker = source.getAttacker();
         if (source.isIn(DamageTypeTags.BYPASSES_RESISTANCE) || source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY)
-                || attacker == null || amount <= 0
+                || amount <= 0
                 || entity.getWorld().isClient()) {
             return;
         }
