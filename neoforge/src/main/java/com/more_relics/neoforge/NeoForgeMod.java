@@ -25,7 +25,6 @@ public final class NeoForgeMod {
             MoreRelics.registerSounds();
         });
         event.register(RegistryKeys.ITEM_GROUP, reg -> {
-            // Create and register item group (NeoForge-specific)
             Group.GROUP = ItemGroup.builder()
                     .icon(Group.ICON)
                     .displayName(Text.translatable(Group.translationKey))

@@ -282,7 +282,6 @@ public class MoreRelicSpells {
 
         return new Entry(id, spell, title, description);
     }
-    ///MEDIUM RELICS
     public static Entry medium_use_air_power = add(medium_use_air_power());
     private static Entry medium_use_air_power() {
         var id = Identifier.of(MOD_ID, "medium_use_air_power");
@@ -460,16 +459,14 @@ public class MoreRelicSpells {
 
         return new Entry(id, spell, title, description);
     }
-    ///GREATER RELICS
     public static Entry greater_proc_rage = add(greater_proc_rage());
     private static Entry greater_proc_rage() {
         var id = Identifier.of(MOD_ID, "greater_proc_rage");
         var effect = MoreRelicEffects.GREATER_RAGE_POWER;
         var title = "Svablod's Ritual";
         var health_threshold = 0.25F;
-        // Three modifiers with three different values, so each token names its attribute - the
-        // registered effect keeps them in an unordered map. `damage_taken` is configured negative
-        // (-65%) while the prose says "reduces ... by", so it takes the ABS format.
+        // Three different values, so each token names its attribute.
+        // `damage_taken` is negative while the text says "reduces ... by", so it uses ABS.
         var description = "Taking damage below " + TooltipTokens.bakedPercent(health_threshold)
                 + " health, reduces incoming damage by "
                 + TooltipTokens.effect(effect.id, 0, SpellEngineAttributes.DAMAGE_TAKEN.id, TooltipTokens.Format.ABS)
@@ -745,7 +742,6 @@ public class MoreRelicSpells {
 
         return new Entry(id, spell, title, description);
     }
-    ///SUPERIOR RELICS
     public static final Color GOLD = Color.from(0xffd700);
     public static Entry superior_zhonyas_hourglass = add(superior_zhonyas_hourglass());
     private static Entry superior_zhonyas_hourglass() {
@@ -781,9 +777,7 @@ public class MoreRelicSpells {
         var id = Identifier.of(MOD_ID, "superior_mejais_soulstealer");
         var effect = MoreRelicEffects.SUPERIOR_MEJAIS_SOULSTEALER;
         var title = effect.title;
-        // Every school in `allOffensiveMagicSchools()` gets the same modifier value, so the token's
-        // first-modifier fallback is unambiguous - and no single school could stand in for the
-        // generic "spell power" the prose names.
+        // All schools share one modifier value, so the first-modifier fallback is fine here.
         var description = "Defeating enemies grants you spell power by "
                 + TooltipTokens.effect(effect.id, 0, null, TooltipTokens.Format.ABS)
                 + ", stacking up to {effect_amplifier_cap} times for {effect_duration} seconds.";
@@ -910,9 +904,8 @@ public class MoreRelicSpells {
         var title = "Guardian Angel";
         var effect = MoreRelicEffects.SUPERIOR_GUARDIAN_ANGEL;
         var health_threshold = 0.15F;
-        // The threshold is a local constant, so it is baked straight into the lang value (`%%`
-        // because the description is fed through `String.format` on translation). `{health_percent}`
-        // is the HEAL impact's coefficient read off the live spell - see `registerTooltipTokens()`.
+        // Baked into the text, so it needs `%%` for String.format.
+        // `{health_percent}` is read from the live spell, see `registerTooltipTokens()`.
         var description = "Taking damage below " + TooltipTokens.bakedPercent(health_threshold)
                 + " health, makes you invulnerable for {effect_duration} seconds and heals you for {health_percent} of your maximum health.";
 

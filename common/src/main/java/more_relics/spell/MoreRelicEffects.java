@@ -34,7 +34,6 @@ public class MoreRelicEffects {
     private static final float T3_BUFF_MULTIPLIER = 0.3F;
     private static final float T4_BUFF_MULTIPLIER = 0.4F;
 
-    ///LESSER
     public static Effects.Entry LESSER_RAGE_POWER = add(new Effects.Entry(Identifier.of(MOD_ID,"lesser_rage_power"),
             "Rage Power",
             "Increases Rage.",
@@ -81,7 +80,6 @@ public class MoreRelicEffects {
                             .toList()
             )
     ));
-    ///MEDIUM
     public static Effects.Entry MEDIUM_AIR_POWER = add(new Effects.Entry(Identifier.of(MOD_ID,"medium_air_power"),
             "Air Power",
             "Increases Air spell power.",
@@ -184,7 +182,6 @@ public class MoreRelicEffects {
                     )
             )
     ));
-    ///GREATER
     public static Effects.Entry GREATER_RAGE_POWER = add(new Effects.Entry(Identifier.of(MOD_ID,"greater_rage_power"),
             "Svablods Ritual",
             "Increases Rage and attack speed, also reduces incoming Damage taken.",
@@ -262,7 +259,6 @@ public class MoreRelicEffects {
             "Burns all entities around the user for their max health every second.",
             new TickingStatusEffect(StatusEffectCategory.BENEFICIAL, 0x888800).interval(20)
     ));
-    ///SUPERIOR
     public static Effects.Entry SUPERIOR_ZHONYAS_HOURGLASS = add(new Effects.Entry(Identifier.of(MOD_ID,"superior_zhonyas_hourglass"),
             "Zhonyas Hourglass",
             "Cant move, jump or cast spells but you're invulnerable.",
