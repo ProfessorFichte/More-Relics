@@ -6,6 +6,7 @@
 | --- | --- |
 | Daedelus | Created the amazing Spell Engine API and the Relics mod |
 | Riot Games | Created League of Legends, which inspired most of the higher tier trinkets |
+| Tobefriend (Rocket Studio) | Created the awesome mod banner |
 
 ## Disclosures
 
